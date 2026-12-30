@@ -1,0 +1,23 @@
+NANOPOLIS | Copyright © 2026 Breno Lima de Freitas
+All rights reserved in the new original game materials. Play the hosted
+game in your browser. No permission to rehost it or reuse the new original
+materials is granted. Third-party works retain their own terms.
+
+PUBLIC EDITION
+Music: “Lively Lumpsucker” and “Hyperfun” by Kevin MacLeod
+https://incompetech.com/ — Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+The existing recordings are played without edits.
+
+Three.js — MIT. See licenses/Three.txt.
+Fredoka and Nunito — SIL Open Font License 1.1. See licenses/Fredoka.txt
+and licenses/Nunito.txt.
+Previously released Apache-licensed code retains its original terms.
+See licenses/Apache-2.0.txt. The 2026 game replaces the previous engine,
+interface, maps and build system.
+
+PRIVATE EDITION ONLY
+Commercially licensed models and textures and the Summer Dreams recordings
+are not part of the public distribution. Their creators retain copyright.
+No standalone reuse or redistribution of licensed assets is authorized by
+Nanopolis. This applies to both originals and processed copies.

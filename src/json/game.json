@@ -1,9 +1,0 @@
-{
-  "name": "nanopolis",
-  "width": 900,
-  "height": 500,
-  "tileSize": 70,
-  "firstStage": 3,
-  "music": "game_music",
-  "mapEditorMode": false
-}

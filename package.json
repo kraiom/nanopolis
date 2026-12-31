@@ -7,12 +7,13 @@
     "start": "vite",
     "dev": "vite",
     "assets": "python3 tools/assets.py",
-    "build": "tsc && vite build && node tools/check-public.mjs",
+    "build": "tsc && node tools/pack-game.mjs --check && vite build && node tools/check-public.mjs",
     "preview": "vite preview",
     "test": "vitest run tests/game.test.ts",
     "e2e": "playwright test",
     "build:local": "tsc && vite build --mode licensed",
-    "preview:local": "vite preview --mode licensed"
+    "preview:local": "vite preview --mode licensed",
+    "pack:game": "python3 tools/bake-city.py && node tools/pack-game.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^6.0.1",
@@ -24,6 +25,7 @@
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",
     "prettier": "^3.10.3",
+    "rolldown": "^1.6.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

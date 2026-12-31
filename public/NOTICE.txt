@@ -3,7 +3,14 @@ All rights reserved in the new original game materials. Play the hosted
 game in your browser. No permission to rehost it or reuse the new original
 materials is granted. Third-party works retain their own terms.
 
-PUBLIC EDITION
+NANOPOLIS CAMPAIGN
+3D artwork: POLY Houses by Animpic Studio, adapted for Nanopolis.
+Music: “Lazy Tides”, “Coastal Daydreams” and “Sunlit Shores” from Summer
+Dreams by Phat Phrog Studio. Used under commercial licenses. Copyright
+remains with the creators. No rights to extract, reuse or redistribute
+these materials separately are granted.
+
+DEVELOPMENT FALLBACK
 Music: “Lively Lumpsucker” and “Hyperfun” by Kevin MacLeod
 https://incompetech.com/ — Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
@@ -15,9 +22,3 @@ and licenses/Nunito.txt.
 Previously released Apache-licensed code retains its original terms.
 See licenses/Apache-2.0.txt. The 2026 game replaces the previous engine,
 interface, maps and build system.
-
-PRIVATE EDITION ONLY
-Commercially licensed models and textures and the Summer Dreams recordings
-are not part of the public distribution. Their creators retain copyright.
-No standalone reuse or redistribution of licensed assets is authorized by
-Nanopolis. This applies to both originals and processed copies.

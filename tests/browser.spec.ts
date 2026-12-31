@@ -79,3 +79,35 @@ test('editor: paint, validate, playtest, export and reimport', async ({ page }) 
   await expect(page.locator('.pin')).toHaveCount(2)
   expect(errors).toEqual([])
 })
+
+test('Pages uses the eight campaign models and switches music without standalone files', async ({
+  page
+}) => {
+  const looseFiles: string[] = []
+  page.on('request', (request) => {
+    if (
+      /^https?:/.test(request.url()) &&
+      /\.(glb|gltf|mp3|wav|bin)(?:[?#]|$)|\/local-art\//i.test(request.url())
+    )
+      looseFiles.push(request.url())
+  })
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = async function () {
+      await play.call(this)
+      if (this.currentSrc.startsWith('blob:'))
+        document.body.dataset.playing = document.querySelector('#track')?.textContent ?? ''
+    }
+  })
+  const errors = await open(page, 'http://127.0.0.1:4181/')
+  await expect(page.locator('#scene')).toHaveAttribute('data-models', '8')
+  await page.click('#levels')
+  await expect(page.locator('body')).toHaveAttribute('data-playing', 'Lazy Tides')
+  await page.click('[data-level="2"]')
+  await expect(page.locator('body')).toHaveAttribute('data-playing', 'Coastal Daydreams')
+  await page.click('#levels')
+  await page.click('[data-level="4"]')
+  await expect(page.locator('body')).toHaveAttribute('data-playing', 'Sunlit Shores')
+  expect(looseFiles).toEqual([])
+  expect(errors).toEqual([])
+})

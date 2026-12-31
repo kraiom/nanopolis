@@ -1,4 +1,4 @@
-import { localFiles } from './assets'
+import { districtTrack } from './assets'
 import '@fontsource-variable/fredoka'
 import '@fontsource-variable/nunito'
 import './style.css'
@@ -6,8 +6,6 @@ import { Traffic, rotate, tools, type Level } from './game'
 import { campaign } from './levels'
 import { loadArt } from './art'
 import { createView } from './view'
-import musicUrl from './audio/music/Lively_Lumpsucker.mp3'
-import rushUrl from './audio/music/Hyperfun.mp3'
 
 const main = document.querySelector('main')!
 const el = (id: string) => document.getElementById(id)!
@@ -59,7 +57,7 @@ function storage(key: string, value?: string) {
   }
 }
 async function start() {
-  const [{ ids, levels }] = await Promise.all([
+  const [{ ids, levels }, modelCount] = await Promise.all([
     campaign(),
     loadArt().catch((err) => console.warn('Using built-in scenery', err))
   ])
@@ -68,6 +66,7 @@ async function start() {
     music = new Audio()
   music.volume = 0.26
   music.loop = true
+  el('scene').dataset.models = String(modelCount ?? 0)
   const view = createView(el('scene'), (i, erase) => select(i, erase))
   let select: (i: number, erase: boolean) => void = () => {},
     frame = 0
@@ -80,15 +79,11 @@ async function start() {
     }
     dialog.showModal()
   }
-  const soundtrack = ['2-Lazy Tides.mp3', '5-Coastal Daydreams.mp3', '1-Sunlit Shores.mp3']
   let muted = storage('muted') === 'yes',
     unlocked = false,
     current = ''
   function score(index: number) {
-    const file = soundtrack[Math.max(0, Math.floor(index / 2)) % soundtrack.length]
-    const local = localFiles.includes(file)
-    const url = local ? `./local-art/${file}` : index >= 4 ? rushUrl : musicUrl
-    const title = local ? file.slice(2, -4) : index >= 4 ? 'Hyperfun' : 'Lively Lumpsucker'
+    const { title, source } = districtTrack(index)
     el('music').setAttribute('aria-pressed', String(!muted))
     el('music').title = `${muted ? 'Unmute' : 'Mute'} ${title}`
     el('track').textContent = unlocked && !muted ? title : ''
@@ -97,9 +92,11 @@ async function start() {
       return
     }
     if (!unlocked) return
-    if (current !== url) {
-      current = url
-      music.src = url
+    if (current !== title) {
+      current = title
+      const old = music.src
+      music.src = source()
+      if (old.startsWith('blob:')) URL.revokeObjectURL(old)
     }
     if (music.paused)
       music.play().catch(() => {

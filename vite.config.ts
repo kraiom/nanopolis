@@ -1,4 +1,6 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { defineConfig } from 'vite'
 export default defineConfig(({ command, mode }) => {
   const licensed = mode === 'licensed'
@@ -24,6 +26,16 @@ export default defineConfig(({ command, mode }) => {
             }
           }
         ]
-      : []
+      : [
+          {
+            name: 'nanopolis-game',
+            apply: 'build',
+            enforce: 'pre',
+            load(id) {
+              if (id === resolve('src/main.ts'))
+                return gunzipSync(readFileSync('release/nanopolis.js.gz')).toString()
+            }
+          }
+        ]
   }
 })

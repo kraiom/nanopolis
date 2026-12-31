@@ -1,14 +1,11 @@
-import { localFiles } from './assets'
+import { populate } from './assets'
 import * as T from 'three'
 import { directions, exits, ports, sources } from './game'
 
 const models = new Map<string, T.Object3D>()
 export async function loadArt() {
-  if (!localFiles.includes('city.glb')) return
-  const url = './local-art/city.glb'
-  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')
-  const pack = await new GLTFLoader().loadAsync(url)
-  for (const model of pack.scene.children) models.set(model.name, model)
+  await populate(models)
+  return models.size
 }
 const cube = new T.BoxGeometry(),
   leaves = new T.DodecahedronGeometry(1),

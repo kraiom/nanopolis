@@ -19,11 +19,17 @@ Open the Vite URL. Select a piece and click a dotted plot. Tap a placed piece wi
 
 ## Editions and asset rights
 
-**Public game:** GitHub Pages serves `dist/`. It uses built-in 3D scenery and vehicles, with “Lively Lumpsucker” and “Hyperfun” by Kevin MacLeod ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The help dialog links to the credits. No purchased assets are needed.
+**GitHub Pages** serves the full campaign with five civilian vehicles, a house, a bistro and trees from Animpic Studio’s POLY Houses. The score features Phat Phrog Studio’s *Summer Dreams*: **Lazy Tides** (districts 1–2), **Coastal Daydreams** (3–4) and **Sunlit Shores** (5–6). Music starts on first interaction. Credits are in Help.
 
-**Private development:** Keep the original archives outside the repository. With an appropriate license, run `npm run assets` before starting Vite. The Python 3 importer reads `POLY_Houses_Godot4_AnimpicStudio.zip` from `~/Downloads/nanopolis_assets` or `npm run assets -- /path/to/archives`. It assembles the civilian vehicles, buildings and trees into `local-art/city.glb`. Only use a private, loopback dev server with these files present.
+**Preview the deployed edition:** `npm run build` followed by `npm run preview`. A clean checkout needs no private files. Vite uses the compiled game entry `release/nanopolis.js.gz`, then links Three.js, fonts and styles. The build rejects stale game code and standalone media. The single game download is larger than the development fallback; no separate model, texture or track URLs are served.
 
-The private soundtrack uses authorized, manually prepared copies in `local-art/`: `2-Lazy Tides.mp3` for districts 1–2, `5-Coastal Daydreams.mp3` for 3–4 and `1-Sunlit Shores.mp3` for 5–6. The importer does not process music. Restart Vite after changing local files. Run `npm run build:local` and `npm run preview:local` for a private preview from `dist-private/`. Never publish that directory or share its URL.
+**Develop locally:** `npm start` uses editable source and the local editor. Without the licensed inputs it uses procedural artwork and the original Kevin MacLeod recordings. Never expose the dev server or `dist-private/` beyond loopback.
+
+**Refresh the compiled game** on the licensed workstation after editing bundled code:
+
+1. Leave the source archives outside the repo. `npm run assets` reads `POLY_Houses_Godot4_AnimpicStudio.zip` from `~/Downloads/nanopolis_assets` or supply `npm run assets -- /path/to/archives`. Python 3 assembles the local `city.glb` with wheel transforms.
+2. Provide authorized, playback-ready `2-Lazy Tides.mp3`, `5-Coastal Daydreams.mp3` and `1-Sunlit Shores.mp3` under `local-art/`. No audio editing or analysis is part of the build. Restart Vite after changing local inputs. `npm run build:local` and `npm run preview:local` use the private edition only.
+3. With Python Pillow installed, run `npm run pack:game`. This bakes the palette into game geometry and compiles the playable entry with the existing recordings using Rolldown’s binary imports. Commit the paired `release/` executable and source fingerprint, **never** the local inputs. Maps, styles and notices are built separately; those edits need no repack. Run the checks below before pushing.
 
 Commercial use in a game is distinct from redistributing source assets. Neither purchase nor conversion transfers the creators’ copyrights. See the [Animpic Studio Humble Bundle terms](https://animpic.store/license/) and [Phat Phrog Studio commercial license](https://www.phatphrogstudio.com/_files/ugd/e25a6f_16a26f656d8047f696e6f143ee1a171e.pdf). Follow the terms supplied with your purchase. No browser-delivered content is copy-proof.
 

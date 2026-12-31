@@ -3,6 +3,7 @@
 ## Rights and release boundaries
 
 - This is a public repository, not an open-source grant for new work. Read `LICENSE` and `public/NOTICE.txt`. Preserve earlier Apache rights, third-party notices and the in-game credits link.
+- The licenses linked in `README.md` permit commercial game use, not standalone redistribution. The release boundary below is a project safeguard, not a ban on commercial use. A private source repository does not make files served to browsers private.
 - Keep all purchased assets and conversions private. This includes archives, models, textures, audio, demo projects and extracts. Never add them to Git, LFS, `public/`, logs, releases or CI artifacts. Do not upload them to third-party tools. Follow the purchase terms linked in `README.md`; do not use AI tools to process or analyze the licensed music.
 - Keep `local-art/` and `dist-private/` on loopback only. Vite's development server can serve files from the project root. Do not use `--host 0.0.0.0` or a public tunnel with private files present.
 - Vite once emitted a GLB referenced by `import.meta.glob` even when the game never loaded it. Runtime conditions are not an asset boundary. Keep private imports out of the module graph. Never merge the two output directories. The Pages workflow must run `npm run build`, not `build:local`, and upload only `dist/`.
